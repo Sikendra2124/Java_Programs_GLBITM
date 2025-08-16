@@ -1,0 +1,36 @@
+package com.hibernate;
+
+public class LinkedList {
+    Node head;
+
+    static class Node {
+        int data;
+        Node next;
+
+        Node(int d) {
+            data = d;
+            next = null;
+        }
+    }
+
+    public static void main(String[] args) {
+        LinkedList list = new LinkedList();
+
+        // Create nodes
+        Node first = new Node(1);
+        Node second = new Node(2);
+        Node third = new Node(3);
+
+        // Link them together
+        list.head = first;
+        first.next = second;
+        second.next = third;
+
+        // Print linked list
+        Node current = list.head;
+        while (current != null) {
+            System.out.print(current.data + " ");
+            current = current.next;
+        }
+    }
+}
